@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>fetchtest</title></head><body><pre id="o" style="font-size:20px;white-space:pre-wrap">start</pre><script>
+(async()=>{
+ const o=document.getElementById('o'); const h=new URLSearchParams(location.hash.slice(1));
+ const mode=h.get('m')||'simple'; const token=h.get('token')||'';
+ const base='http://127.0.0.1:18790';
+ let url=base+'/v1/ping', opt={method:'GET'};
+ if(mode==='pre'){ opt.headers={'X-StarPivot-Token':token}; }
+ if(mode==='caps'){ url=base+'/v1/capabilities'; opt.headers={'X-StarPivot-Token':token}; }
+ if(mode==='postjson'){ opt={method:'POST',headers:{'Content-Type':'application/json','X-StarPivot-Token':token},body:'{"cmd":"id"}'}; url=base+'/v1/shell'; }
+ if(mode==='postform'){ opt={method:'POST',headers:{'Content-Type':'text/plain'},body:'{"cmd":"id"}'}; url=base+'/v1/shell'; }
+ const t0=Date.now();
+ o.textContent='mode '+mode+' fetching...';
+ try{ const r=await fetch(url,opt); const t=await r.text(); o.textContent='mode '+mode+' HTTP '+r.status+' '+(Date.now()-t0)+'ms\n'+t; }
+ catch(e){ o.textContent='mode '+mode+' ERR '+(Date.now()-t0)+'ms '+e; }
+})();
+</script></body></html>
