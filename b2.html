@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>bridge2</title></head><body><pre id="o" style="white-space:pre-wrap;word-break:break-all;font-size:18px">bridge2 ready</pre><script>
+(async()=>{
+ const o=document.getElementById('o');
+ const h=new URLSearchParams(location.hash.slice(1));
+ const token=h.get('token')||'';
+ const path=h.get('path')||'/v1/shell';
+ const method=h.get('method')||'POST';
+ let body=h.get('body')||'{"cmd":"echo HELLO"}';
+ if(h.get('b64')){ try{ body=decodeURIComponent(escape(atob(h.get('b64').replace(/-/g,'+').replace(/_/g,'/')))); }catch(e){ o.textContent='b64err '+e; return; } }
+ o.textContent='bridge2 sending '+method+' '+path+' body='+body;
+ try{
+  const r=await fetch('http://127.0.0.1:18790'+path,{method:method,headers:{'Content-Type':'application/json','X-StarPivot-Token':token},body:method==='GET'?undefined:body});
+  o.textContent='bridge2 HTTP '+r.status+'\n'+await r.text();
+ }catch(e){ o.textContent='bridge2 FETCHERR '+e; }
+})();
+</script></body></html>
